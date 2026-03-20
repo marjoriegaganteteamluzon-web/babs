@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Baby Nieza 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Great+Vibes&family=Poppins:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-glitter: #ff8fab;
+            --soft-pink: #ffc2d1;
+            --dark-pink: #c9184a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+            background: #ffe5ec;
+        }
+
+        /* --- Password Overlay --- */
+        #password-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #ffffff, #ffc2d1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+            text-align: center;
+        }
+
+        .pw-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(214, 51, 132, 0.2);
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .pw-box h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--dark-pink);
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            border: 2px solid var(--soft-pink);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background: var(--pink-glitter);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* --- Main Romantic Scene --- */
+        #main-content {
+            display: none; /* Hidden until password is correct */
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #fff0f3 0%, #ffc2d1 100%);
+        }
+
+        /* Floating Background Icons */
+        .bg-decor {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .item {
+            position: absolute;
+            font-size: 1.8rem;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.5;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Bouquet Styling - Mobile Optimized */
+        .bouquet-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .flowers-area {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px;
+            border-radius: 50% 50% 0 0;
+            z-index: 5;
+            width: 80%;
+        }
+
+        .moonflower {
+            font-size: 1.8rem;
+            filter: drop-shadow(0 0 5px white);
+        }
+
+        .wrapper-glitter {
+            width: 90%;
+            height: 180px;
+            background: linear-gradient(135deg, #ff8fab 0%, #ffb7c5 50%, #ff8fab 100%);
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            clip-path: polygon(0% 0%, 100% 0%, 75% 100%, 25% 100%);
+            margin-top: -50px;
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ribbon {
+            width: 95%;
+            height: 25px;
+            background: var(--dark-pink);
+            margin-top: -35px;
+            z-index: 6;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.7rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            letter-spacing: 2px;
+        }
+
+        /* Handwritten Note */
+        .handwritten-note {
+            background: #fffdf2;
+            padding: 20px;
+            width: 85%;
+            margin-top: 25px;
+            box-shadow: 5px 10px 25px rgba(0,0,0,0.1);
+            transform: rotate(-1deg);
+            border-left: 5px solid var(--pink-glitter);
+            text-align: center;
+            z-index: 10;
+        }
+
+        .handwritten-note p {
+            font-size: 1.6rem;
+            color: var(--dark-pink);
+            margin: 0;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Sparkle animation */
+        .sparkle-trail {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            color: #fff;
+            font-size: 1.2rem;
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-30px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="password-screen">
+        <div class="pw-box">
+            <h2>Enter Our Date ❤️</h2>
+            <input type="text" id="passwordInput" placeholder="MM/DD/YYYY">
+            <br>
+            <button onclick="checkPassword()">Open with Love</button>
+            <p id="error-msg" style="color: red; font-size: 0.8rem; margin-top: 10px; display: none;">Wrong date, baby. Try again! 😘</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="bg-decor">
+            <span class="item" style="top: 10%; left: 10%;">🐱</span>
+            <span class="item" style="top: 20%; right: 10%;">🎈</span>
+            <span class="item" style="bottom: 30%; left: 5%;">🍰</span>
+            <span class="item" style="bottom: 15%; right: 15%;">🐱</span>
+            <span class="item" style="top: 50%; right: 2%;">🎈</span>
+            <span class="item" style="top: 5%; right: 40%;">💖</span>
+        </div>
+
+        <div class="bouquet-container">
+            <div class="flowers-area" id="flower-grid">
+                </div>
+            
+            <div class="wrapper-glitter"></div>
+            
+            <div class="ribbon">ESPECIALLY FOR YOU</div>
+
+            <div class="handwritten-note">
+                <p>Iloveyousomuch, baby Nieza.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate 24 Pink Moonflowers
+        const grid = document.getElementById('flower-grid');
+        for (let i = 0; i < 24; i++) {
+            const f = document.createElement('span');
+            f.className = 'moonflower';
+            f.innerHTML = '🌸';
+            f.style.transform = `rotate(${Math.floor(Math.random() * 30) - 15}deg)`;
+            grid.appendChild(f);
+        }
+
+        // Password Logic
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const correct = "11/08/2025";
+            
+            if (input === correct) {
+                document.getElementById('password-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('password-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'flex';
+                }, 800);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        // Mobile Sparkle Touch Effect
+        document.addEventListener('touchstart', (e) => {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle-trail';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = e.touches[0].clientX + 'px';
+            sparkle.style.top = e.touches[0].clientY + 'px';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        });
+    </script>
+</body>
+</html>
